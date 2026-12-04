@@ -28,7 +28,7 @@ Each entry in `expect` has:
 
 An element is *marked* if it has at least one class. Unmarked divs and headings don't appear in `expect`. Identifiers and key–value attributes are not terms and aren't reported.
 
-Compare the three lists as sets: class order carries no meaning (with one exception, `note.bridge`, which its cases spell out).
+Compare the three lists as sets. Class order carries no meaning, except when a block has both `note` and `bridge`: the cases `note-bridge` and `bridge-note` spell out both orders.
 
 Terms are given by slug, as in [the vocabulary](https://id.linkcite.org/iasp), not by the class name written in the input. For example `.insight .major` gives the modifier `insight-major`.
 
@@ -39,7 +39,10 @@ Each implementation keeps a copy of `blocks.json` and runs every case through it
 - should pass every `settled` case. A failure is a bug in the implementation, or in the case.
 - should report each `under-review` case it fails, and not fail its build over one. When the review settles the question, the case either becomes `settled` or changes to the answer chosen.
 
-An implementation may keep a list of cases it knowingly fails, as long as its tests check that each listed case still fails. A case that starts to pass is then removed from the list instead of going unnoticed.
+An implementation may keep a list of the `under-review` cases it knowingly fails, recording for each the result it gives now. Its tests then check that:
+
+- each listed case gives exactly that result, so any other change to it is caught as well as a fix;
+- each listed case is still `under-review`, so when a case is settled, the implementation has to pass it.
 
 ## Adding a case
 
