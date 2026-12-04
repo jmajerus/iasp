@@ -124,13 +124,3 @@ These are the domains proposed so far. Each is checked against the heuristics in
 The scheme's description doesn't yet say that IASP is provisional.
 
 To decide: add that wording until the review is done, or leave the description as it is.
-
-### References to the IASP Core text
-
-The `core` collection's description cites "Semantic Vocabulary §6–7". (`delivery-order` cited §6 too; the citation was dropped when it was relabelled.) That text is now [IASP Core](core.md) in this repository; it was `docs/Semantic Vocabulary.md` in iasp-build. §6 is Delivery Roles (Axis A) and §7 is Modifiers (Axis B), and together they are exactly the `core` set's 33 terms. The description doesn't link to it, so readers of id.linkcite.org can't follow the reference.
-
-The comments at the top of the scheme's Turtle exports (`vocab/iasp.ttl` in iasp-mcp and iasp-build) also name `iasp_tooling/docs/Semantic Vocabulary.md` as the source of truth.
-
-The `note-variants` description has a related problem. It cites `iasp_tooling/lua/iasp-semantics.lua`, a path inside iasp-build, without naming the repository. iasp-mcp has its own port of that file at `assets/lua/iasp-semantics.lua`.
-
-To decide: link the descriptions to IASP Core here; say what the sections contain instead of citing them; or drop the references. A GitHub file URL moves whenever the file is renamed, so a link might point to a tagged release rather than `main`.
