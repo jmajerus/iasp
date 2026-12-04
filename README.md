@@ -14,6 +14,7 @@ This repository holds the profile itself. The tools that implement it, and the v
 | Document | What it covers |
 |---|---|
 | [IASP Core](core.md) | The profile: its philosophy, the two axes, the 33 Core terms, composition, and why silence is allowed |
+| [Authoring with IASP](authoring.md) | How to write the markup, combine terms and choose between close terms, for any tool |
 | [Proposing new terms](proposing-terms.md) | How to propose a term, how proposals are judged, and what has been rejected |
 | [Review: open questions](review.md) | What has to be decided before IASP is declared stable, including add-on domains |
 | [Aligning with other vocabularies](alignment.md) | Draft links from IASP terms to AMO, DEO, DoCO and CiTO, with Rhetorical Structure Theory for comparison |
