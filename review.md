@@ -10,11 +10,11 @@ The public IRIs under `https://id.linkcite.org/iasp/` are already served. They m
 
 ### `note.bridge`: a delivery role used as a modifier
 
-`bridge` is a delivery role (Axis A). Yet when `note` is already the delivery role, `bridge` is read as a modifier, giving the "bridge note" variant ([authoring guide](https://github.com/jmajerus/iasp-mcp/blob/main/docs/authoring.md)). The Lua filter (`iasp-semantics.lua`, in both implementations), iasp-mcp's Ghost renderer (`src/ghost.ts`) and its `validate_markdown` tool all apply this rule.
-
-It is the one place where class order matters:
+`bridge` is a delivery role (Axis A). Yet when `note` is already the delivery role, iasp-mcp reads `bridge` as a modifier, giving the "bridge note" variant ([its rendering guide](https://github.com/jmajerus/iasp-mcp/blob/main/docs/authoring.md)). Its Ghost renderer (`src/ghost.ts`) and its `validate_markdown` and `inspect_markdown` tools apply this rule, and it is the one place where class order matters to them:
 - `note.bridge` is a note with the bridge modifier;
 - `bridge.note` is a bridge, with `note` as a second delivery role that `validate_markdown` warns about (`multiple-delivery-roles`).
+
+The Lua filter (`iasp-semantics.lua`, used for PDF and EPUB by both implementations) has no order rule: a block with both classes renders as a bridge block, whatever their order. The [conformance cases](conformance/blocks.json) `note-bridge` and `bridge-note` show the difference.
 
 Everywhere else, the classes on a block form a set and their order carries no meaning.
 
@@ -81,6 +81,14 @@ Some terms carry two class tokens:
 - `sidebar` and `aside`
 
 To decide, for each: keep both as equals, or mark one as preferred and the other as deprecated. Note that `footnote` is also a separate term, distinct from the `footnotes` token on `endnotes`.
+
+### Labels used as class names
+
+A term's class names are its `skos:notation` values. Its alternative labels (`skos:altLabel`) are other names for it in prose. `navigation` has the alternative label `orientation` but not the notation, though its scope note says `note.orientation` is supported as an alias.
+
+The two tools read `.orientation` differently: iasp-mcp treats it as `navigation`, and iasp-build's filter doesn't recognize it, so it renders as a plain note. The [conformance case](conformance/blocks.json) `label-as-class` takes the vocabulary's side: only notations are class names.
+
+To decide: confirm that only notations are class names, or make `orientation` a second class token for `navigation` (see [Second class tokens](#second-class-tokens)).
 
 ### How a passage's terms are stated in RDF
 
