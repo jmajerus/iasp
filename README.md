@@ -33,4 +33,14 @@ IASP Core defines the 33 Core terms. The scheme in terminology-mcp also holds th
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE.md), the license IASP Core was published under in iasp-build.
+The documents in this repository are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0; full text in [LICENSE](LICENSE)). You may use, adapt and build on IASP for any purpose, including commercially, if you give credit. For example:
+
+> Based on IASP, the Informative Authoring Semantics Profile (https://github.com/jmajerus/iasp), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+If you changed what you used, say so, e.g. "Adapted from IASP…".
+
+The IASP vocabulary is licensed separately, also under CC BY 4.0. The license is declared in the vocabulary itself (`dct:license` on the scheme) and shown on its pages at [id.linkcite.org/iasp](https://id.linkcite.org/iasp).
+
+Not covered: the transcripts in [history/](history/), which are kept for the record only and are partly the output of an AI system.
+
+Earlier copies of IASP Core in iasp-build were published under PolyForm Noncommercial 1.0.0.
