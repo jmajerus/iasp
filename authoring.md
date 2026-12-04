@@ -21,7 +21,7 @@ Leave it unmarked when the prose already makes its job plain, or when the label 
 
 ## Writing the markup
 
-IASP terms are written as Pandoc classes. A term's class name is its slug: `note`, `insight`, `case-study`.
+IASP terms are written as Pandoc classes. A term's class name is usually its slug: `note`, `insight`, `case-study`. The exception is `insight-major`, which is written as two classes, `.insight .major` (see [Explaining and supporting](#explaining-and-supporting)).
 
 ### Blocks
 
