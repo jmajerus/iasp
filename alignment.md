@@ -79,7 +79,7 @@ No `exactMatch` is used. The outside vocabularies were mostly built for research
 |---|---|---|---|
 | `part` | `doco:Part` | `closeMatch` | |
 | `chapter` | `doco:Chapter` | `closeMatch` | |
-| `section` | `doco:Section` | `closeMatch` | Not linked to anything today. |
+| `section` | `doco:Section` | `closeMatch` | Its first outside link. |
 | `appendix` | `doco:Appendix` | `closeMatch` | |
 | `footnote` | `doco:Footnote` | `closeMatch` | |
 | `front-matter` | `doco:FrontMatter` | `closeMatch` | |
