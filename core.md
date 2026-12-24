@@ -128,7 +128,7 @@ Modifiers describe rhetorical function, reader guidance, or epistemic stance.
 | Term            | Description                         |
 | --------------- | ----------------------------------- |
 | `thesis`        | Central claim                       |
-| `claim`         | Supporting assertion                |
+| `claim`         | Assertion the reader is asked to accept |
 | `counterpoint`  | Alternative or opposing view        |
 | `qualification` | Limitation or nuance                |
 | `implication`   | Consequence of an argument          |
@@ -142,7 +142,7 @@ Modifiers describe rhetorical function, reader guidance, or epistemic stance.
 | ------------ | ---------------------------------- |
 | `example`    | Concrete illustration              |
 | `case-study` | Extended real-world instance       |
-| `background` | Contextual grounding               |
+| `background` | What the reader needs to know to follow |
 | `definition` | Clarification of a term            |
 | `gloss`      | Brief explanatory note             |
 | `analogy`    | Comparative explanation            |
@@ -239,7 +239,7 @@ IASP Core is intentionally:
 
 - incomplete
 - extensible
-- open to domain-specific extensions
+- open to [domain-specific extensions](proposing-terms.md#domains)
 
 New terms should be added when authors need them. See [Proposing new terms](proposing-terms.md).
 

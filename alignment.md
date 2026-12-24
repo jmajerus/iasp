@@ -1,8 +1,8 @@
-# Aligning IASP with other vocabularies (draft)
+# Aligning IASP with other vocabularies
 
-**Status: draft for review.** Nothing on this page is in the `iasp` scheme yet. Once a row is agreed, its link is added to the term in terminology-mcp, as the existing EPUB and DPUB-ARIA links were.
+**Status: agreed.** The review settled this page in December 2026. Its 16 `closeMatch` and `broadMatch` links are agreed, and each is added to its term in terminology-mcp, as the existing EPUB and DPUB-ARIA links were. The scheme there is authoritative: check it for which links a term carries now.
 
-Today IASP links 18 terms to outside vocabularies (EPUB structural semantics, DPUB-ARIA, WAI-ARIA), and nearly all of them are delivery roles. The modifiers, which carry most of IASP's meaning, link to nothing outside IASP. This page proposes links for them, plus a few more for delivery roles.
+Before these, IASP linked 18 terms to outside vocabularies (EPUB structural semantics, DPUB-ARIA, WAI-ARIA), and nearly all of them are delivery roles. The modifiers, which carry most of IASP's meaning, linked to nothing outside IASP. This page gives links for them, plus a few more for delivery roles.
 
 ## Sources
 
@@ -24,61 +24,62 @@ The links are SKOS mapping properties, as IASP's existing links are:
 |---|---|
 | `closeMatch` | Close enough to use the two interchangeably in some applications |
 | `broadMatch` | The outside concept is broader than the IASP term |
-| `relatedMatch` | Associated, but neither is a kind of the other |
 
-No `exactMatch` is proposed. The outside vocabularies were mostly built for research papers, or for annotators labelling text after it was written. IASP is an author declaring intent in long-form nonfiction. Even where the meanings coincide, that difference makes `exactMatch` (which is transitive, and so spreads across every vocabulary linked to it) too strong a claim.
+Six weaker associations were considered as `relatedMatch` and left out, because "associated" says too little to be useful in the vocabulary. They are named in the notes below.
+
+No `exactMatch` is used. The outside vocabularies were mostly built for research papers, or for annotators labelling text after it was written. IASP is an author declaring intent in long-form nonfiction. Even where the meanings coincide, that difference makes `exactMatch` (which is transitive, and so spreads across every vocabulary linked to it) too strong a claim.
 
 ## Argument and reasoning
 
-| IASP term | Proposed link | Match | RST, for comparison | Notes |
+| IASP term | Link | Match | RST, for comparison | Notes |
 |---|---|---|---|---|
 | `thesis` | `amo:Claim` | `broadMatch` | (the nucleus) | AMO: "A fact that must be established". A thesis is the central claim, so AMO's Claim is broader. |
-| `claim` | `amo:Claim` | `closeMatch` | | IASP's scope note says "supporting assertion", which in Toulmin's terms is closer to evidence for the thesis. See [Questions](#questions-for-review). |
+| `claim` | `amo:Claim` | `closeMatch` | | Any assertion the passage asks the reader to accept, which is the ordinary sense and AMO's. |
 | `qualification` | `amo:Rebuttal` | `closeMatch` | Concession, Unless | AMO's Rebuttal is "Restrictions that may be applied to the claim", **not** an opposing view. That is what IASP calls a qualification. |
 | `counterpoint` | none | | Antithesis, Concession | No AMO class presents an opposing view. RST distinguishes presenting an opposing view to reject it (Antithesis) from granting it ground (Concession). |
 | `implication` | none | | Volitional / Non-volitional Result | |
-| `synthesis` | `deo:Conclusion` | `relatedMatch` | | DEO: "A reflection on the preceding text, summarizing the evidence, arguments or premises … and their logical outcomes." DEO's Conclusion is a section of a paper; a synthesis can be any passage. |
+| `synthesis` | none | | | Associated with `deo:Conclusion`. DEO: "A reflection on the preceding text, summarizing the evidence, arguments or premises … and their logical outcomes." DEO's Conclusion is a section of a paper; a synthesis can be any passage. |
 | `contrast` | none | | Contrast | RST's multinuclear Contrast ("similar in many respects, different in a few") is a good fit, but has no IRI. |
 | `reflection` | none | | Interpretation, Evaluation | |
 | `integration`, `provocation` | none | | | |
 
 ## Exposition and support
 
-| IASP term | Proposed link | Match | RST, for comparison | Notes |
+| IASP term | Link | Match | RST, for comparison | Notes |
 |---|---|---|---|---|
 | `background` | `deo:Background` | `closeMatch` | Background | DEO: "Presentation of information that is essential for understanding the situation or problem". RST: the satellite helps the reader understand the nucleus. All three agree. |
-| `context` | `deo:Background` | `broadMatch` | Circumstance | RST separates the two: Background helps the reader *understand*; Circumstance *sets the framework within which* the passage is read. That distinction could sharpen IASP's own scope notes for `background` and `context`, which are near-synonyms today. |
+| `context` | none | | Circumstance | RST separates the two: Background helps the reader *understand*; Circumstance *sets the framework within which* the passage is read. IASP draws the same line between `background` and `context`, so `context` doesn't fall under DEO's Background. |
 | `methodology` | `deo:Methods` | `closeMatch` | Means | DEO's Methods is "documenting the specialized methods used", in a research paper. |
-| `case-study` | `deo:Scenario` | `relatedMatch` | Elaboration | DEO: "A presentation of a use case or test, based on a real or hypothetical situation". A case study is real; a scenario may not be. |
+| `case-study` | none | | Elaboration | Associated with `deo:Scenario`. DEO: "A presentation of a use case or test, based on a real or hypothetical situation". A case study is real; a scenario may not be. |
 | `example` | (already `doc-example`) | | Elaboration | |
 | `usage` | none | | Enablement | RST's Enablement ("increases the reader's potential ability to perform the action") describes `usage` well. |
 | `definition`, `gloss`, `analogy`, `idea`, `insight`, `insight-major`, `diagnostic`, `checklist` | none | | Elaboration (`gloss`) | WAI-ARIA's `definition` role may fit `definition`; not checked in this pass. |
 
 ## Reader navigation
 
-| IASP term | Proposed link | Match | RST, for comparison | Notes |
+| IASP term | Link | Match | RST, for comparison | Notes |
 |---|---|---|---|---|
-| `prelude` | `deo:Prologue` | `relatedMatch` | Preparation | DEO's Prologue opens a whole work; IASP's prelude opens a passage. RST's Preparation ("makes the reader more ready") is the better fit. |
-| `closing` | `deo:Epilogue` | `relatedMatch` | | Same difference of scale as `prelude`. |
+| `prelude` | none | | Preparation | Associated with `deo:Prologue`, which opens a whole work; IASP's prelude opens a passage. RST's Preparation ("makes the reader more ready") is the better fit. |
+| `closing` | none | | | Associated with `deo:Epilogue`. Same difference of scale as `prelude`. |
 | `breadcrumb`, `navigation`, `transition` | none | | | No outside vocabulary types navigation passages. For breadcrumbs that point to outside work, see [CiTO](#cito-relations-not-types). |
 
 ## Reader signals and stance
 
-| IASP term | Proposed link | Match | RST, for comparison | Notes |
+| IASP term | Link | Match | RST, for comparison | Notes |
 |---|---|---|---|---|
 | `uncertainty` | `amo:Qualifier` | `closeMatch` | | AMO: "Words or phrases that express the degree of certainty of the claim such as 'certainly', 'possible', 'probably'". Despite the name, it matches `uncertainty`, not `qualification`. |
-| `assumption` | `amo:Warrant` | `relatedMatch` | | A Warrant bridges evidence to claim and is usually left unstated. A declared premise is often a warrant made explicit. |
-| `scope` | `amo:Rebuttal` | `relatedMatch` | Condition | Saying where a claim applies is a restriction on it, from the other side. |
+| `assumption` | none | | | Associated with `amo:Warrant`. A Warrant bridges evidence to claim and is usually left unstated. A declared premise is often a warrant made explicit. |
+| `scope` | none | | Condition | Associated with `amo:Rebuttal`. Saying where a claim applies is a restriction on it, from the other side. |
 | `notice` | (already EPUB, DPUB-ARIA) | | | |
 | `limitation`, `caution`, `warning`, `disclosure`, `misuse`, `reflexive`, `responsibility` | none | | | |
 
 ## Delivery roles (DoCO)
 
-| IASP term | Proposed link | Match | Notes |
+| IASP term | Link | Match | Notes |
 |---|---|---|---|
 | `part` | `doco:Part` | `closeMatch` | |
 | `chapter` | `doco:Chapter` | `closeMatch` | |
-| `section` | `doco:Section` | `closeMatch` | Not linked to anything today. |
+| `section` | `doco:Section` | `closeMatch` | Its first outside link. |
 | `appendix` | `doco:Appendix` | `closeMatch` | |
 | `footnote` | `doco:Footnote` | `closeMatch` | |
 | `front-matter` | `doco:FrontMatter` | `closeMatch` | |
@@ -108,10 +109,10 @@ This would also settle what `breadcrumb` points to (see [IASP review](review.md#
 - **Some IASP terms have no equivalent anywhere checked**: `provocation`, `misuse`, `reflexive`, `responsibility`, `disclosure`, `breadcrumb`, `navigation`, `insight`, `analogy`. These are what IASP adds that the scholarly vocabularies lack: stance and reader guidance in long-form writing.
 - **DEO has sections IASP has no term for**: `RelatedWork`, `ProblemStatement`, `Motivation`, `FutureWork`, `Results`. `RelatedWork` ("critical review of current knowledge by specific reference to others' work") is a heavier form of what a breadcrumb to outside work does.
 
-## Questions for review
+## What was settled
 
-1. **`claim`.** IASP's scope note ("Supporting assertion") makes a claim subordinate to the thesis, which in Toulmin's terms is closer to evidence. Should the scope note change to match the common sense of "claim", or does `claim` deliberately mean a supporting claim?
-2. **`background` and `context`.** Should their scope notes adopt RST's line between helping the reader understand and setting the frame of interpretation?
-3. **Output.** Should rendered RDFa also state the outside types (e.g. a second `dct:type` of `amo:Rebuttal` on a `qualification` passage), or leave that to consumers who read the links in the scheme? Stating them makes passages readable by tools that know AMO but not IASP. Leaving them out keeps the output small and avoids repeating the scheme in every page.
-4. **SKOS mapping to OWL classes.** SKOS mapping properties are defined between SKOS concepts, and AMO, DEO and DoCO terms are OWL classes. Linking concepts to classes this way is common practice (IASP's EPUB and ARIA links do the same with non-SKOS targets), but a strict reasoner will infer that the outside classes are also SKOS concepts. Acceptable, or should these links use a property of IASP's own?
-5. **RST.** RST has no IRIs. Record its relation names in scope notes or `skos:note`s, or leave them on this page only?
+1. **`claim`** is any assertion the passage asks the reader to accept, not only one that supports the thesis.
+2. **`background` and `context`** adopt RST's line. Background is what the reader needs to know to understand the passage. Context is the frame the passage should be read in.
+3. **Rendered output doesn't repeat the outside types.** The links live in the vocabulary, where any consumer can follow them, and repeating them would add to every page. CiTO relations are different: they say something the vocabulary doesn't, so they can be added to the output later.
+4. **Linking concepts to OWL classes is accepted.** SKOS mapping properties are defined between SKOS concepts, and AMO, DEO and DoCO terms are OWL classes, so a strict reasoner will infer that the outside classes are also SKOS concepts. IASP's EPUB and ARIA links already point at things that aren't SKOS concepts.
+5. **RST names stay on this page only**, since RST has no IRIs to link to.

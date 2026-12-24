@@ -22,13 +22,15 @@ Each entry in `expect` has:
 | Field | Meaning |
 |---|---|
 | `element` | `div` for a fenced div, `heading` for a heading. |
-| `delivery_roles` | The delivery roles (Axis A) the element carries, by slug. Usually one; none or two in some cases. |
+| `delivery_roles` | The delivery roles (Axis A) the element carries, by slug. Usually one; none in some cases. Two is an authoring error, but both are still reported. |
 | `modifiers` | The modifiers (Axis B), by slug. |
 | `other_classes` | The element's classes that aren't IASP terms, as written. |
 
 An element is *marked* if it has at least one class. Unmarked divs and headings don't appear in `expect`. Identifiers and key–value attributes are not terms and aren't reported.
 
-Compare the three lists as sets. Class order carries no meaning, except when a block has both `note` and `bridge`: the cases `note-bridge` and `bridge-note` spell out both orders.
+Compare the three lists as sets. Class order carries no meaning: the cases `note-bridge` and `bridge-note` give the same terms in both orders.
+
+A case says how markup is read, not that it is good markup. `note-bridge` names two delivery roles, which [the authoring guide](../authoring.md#combining-terms) rules out. The case checks that a tool reports both, so it can warn about them, instead of silently picking one.
 
 Terms are given by slug, as in [the vocabulary](https://id.linkcite.org/iasp), not by the class name written in the input. For example `.insight .major` gives the modifier `insight-major`.
 
