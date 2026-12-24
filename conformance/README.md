@@ -28,7 +28,7 @@ Each entry in `expect` has:
 
 An element is *marked* if it has at least one class. Unmarked divs and headings don't appear in `expect`. Identifiers and key–value attributes are not terms and aren't reported.
 
-Compare the three lists as sets. Class order carries no meaning, except when a block has both `note` and `bridge`: the cases `note-bridge` and `bridge-note` spell out both orders.
+Compare the three lists as sets. Class order carries no meaning: the cases `note-bridge` and `bridge-note` give the same terms in both orders.
 
 Terms are given by slug, as in [the vocabulary](https://id.linkcite.org/iasp), not by the class name written in the input. For example `.insight .major` gives the modifier `insight-major`.
 
