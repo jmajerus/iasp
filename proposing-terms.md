@@ -7,7 +7,7 @@ This is not a standards process, a vote, or an attempt to make the vocabulary co
 ## What a proposal says
 
 1. **The term.** The class token exactly as authors would write it, in the singular (`breadcrumb`, not `breadcrumbs`). Plurals belong in rendered labels, not tokens.
-2. **The axis.** Is it a delivery role (Axis A: how the passage sits in the flow), a modifier (Axis B: what the passage does)? Either way, say whether it belongs to a [domain](#domains).
+2. **The axis.** Is it a delivery role (Axis A: how the passage sits in the flow) or a modifier (Axis B: what the passage does)? Either way, say whether it belongs to a [domain](#domains).
 3. **The intent, in one sentence.** What does this let an author say about a passage that they can't say cleanly now? This is the most important part.
 4. **One or two examples.** Real or plausible prose, marked up as it would be written:
 
