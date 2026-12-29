@@ -16,7 +16,7 @@ A contributor record doesn't help here. It says who took part in the whole work,
 1. **A rule:** in work under a person's byline, "I", "me", "my" and "myself" outside quotations mean that person. An agent never uses them for its own inference, and a sentence that uses them isn't published until that person approves its wording. An agent doesn't use "we" or "our" for its own inference either.
 2. **An attribute, `voice`,** for passages that carry a person's words or thoughts. It has two values, `said` and `conveyed`.
 3. **Approval kept apart from the text.** Only the person whose words they are can give it, signed in. No agent can write it, in the text or through a tool.
-4. **Three levels of work for agents.** The lowest takes about 60 words of instruction, with no markup and no tool call, and it is enough by itself.
+4. **Three levels of work for agents.** The lowest takes about 50 words of instruction, with no markup and no tool call, and it is enough by itself.
 
 **The first version** is the lowest level and approval. `conveyed` and then `said` are added only if they turn out to be needed.
 
