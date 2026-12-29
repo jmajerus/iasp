@@ -17,6 +17,7 @@ This repository holds the profile itself. The tools that implement it, and the v
 | [Authoring with IASP](authoring.md) | How to write the markup, combine terms and choose between close terms, for any tool |
 | [Proposing new terms](proposing-terms.md) | How to propose a term, how proposals are judged, add-on domains and specializations, and what has been rejected |
 | [Review: open questions](review.md) | What still has to be decided before IASP is declared stable |
+| [Proposals](proposals/) | Drafts under discussion. Nothing in them is part of IASP until it is adopted |
 | [Conformance cases](conformance/) | Test cases that say what markup means, which each implementation runs |
 | [Aligning with other vocabularies](alignment.md) | Links from IASP terms to AMO, DEO and DoCO, with CiTO and Rhetorical Structure Theory for comparison |
 | [History](history/) | Early design conversations, kept for the record |
