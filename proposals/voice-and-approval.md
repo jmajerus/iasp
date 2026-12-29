@@ -1,6 +1,6 @@
 # Proposal: whose voice, and who approved it
 
-**Status:** the first version is agreed (28 December 2026): level 0 and approval, steps 1 to 3 of the [order of work](#order-of-work). [Two smaller questions](#still-open) are open. [The first-person warning](#what-exists-today) is the only part in use so far.
+**Status, 29 December 2026:** level 0 is in use. Approval is an [optional setting](https://github.com/jmajerus/provenance-mcp/blob/main/docs/approvals.md), off by default, for work that needs a record of it. It is designed and not scheduled. The `voice` values are left for later.
 
 ## The problem
 
@@ -13,12 +13,12 @@ A contributor record doesn't help here. It says who took part in the whole work,
 
 ## The proposal in brief
 
-1. **A rule:** in work under a person's byline, "I", "me", "my" and "myself" outside quotations mean that person. An agent never uses them for its own inference, and a sentence that uses them isn't published until that person approves its wording. An agent doesn't use "we" or "our" for its own inference either.
+1. **A rule:** in work under a person's byline, "I", "me", "my" and "myself" outside quotations mean that person. An agent never uses them for its own inference, and a sentence that uses them isn't published until that person has seen it and agrees. An agent doesn't use "we" or "our" for its own inference either.
 2. **An attribute, `voice`,** for passages that carry a person's words or thoughts. It has two values, `said` and `conveyed`.
-3. **Approval kept apart from the text.** Only the person whose words they are can give it, signed in. No agent can write it, in the text or through a tool.
+3. **Approval kept apart from the text.** Publishing is the approval, unless the publisher turns on a recorded one. No agent can give it, in the text or through a tool.
 4. **Three levels of work for agents.** The lowest takes about 50 words of instruction, with no markup and no tool call, and it is enough by itself.
 
-**The first version** is the lowest level and approval. `conveyed` and then `said` are added only if they turn out to be needed.
+**In use now:** the lowest level. Recorded approval is optional. `conveyed` and then `said` are added only if they turn out to be needed.
 
 ## What an agent is asked to do
 
@@ -27,7 +27,7 @@ The levels describe **the task, not the model**. An agent can't reliably judge i
 | Level | The agent… | New markup | If the agent gets it wrong |
 |---|---|---|---|
 | **0. Don't speak for them** | writes its own inferences without "I" or "we" | none | The server lists the sentence for the person |
-| **1. Say what came from them** | also marks what the person told it | `voice="conveyed"` | An unmarked passage is treated as level 0. A false mark still needs approval |
+| **1. Say what came from them** | also marks what the person told it | `voice="conveyed"` | An unmarked passage is treated as level 0. The server would list each mark for the person, as it does "I" |
 | **2. Quote them** | also marks their exact words, and points to the record | `voice="said"` and a source | The server compares the words and reports a difference |
 
 Two rules make mixing levels safe:
@@ -55,7 +55,7 @@ The second sentence of level 0 matters. Phrases such as "the comparison is my ow
 
 - **Smaller models slip on exactly what the upper levels need.** In the [one test so far](https://github.com/jmajerus/authoring-skills/blob/main/LITE-MODELS.md), Claude Haiku 5.5 followed whole procedures well. Its errors included a word dropped from a quotation, a wrong id, and steps skipped when its budget ran short.
 - **Local models have little room.** That repository's plan expects about 16,000 tokens of context on a 16 GB machine. iasp-mcp's twelve tool definitions already take roughly 5,600 of them (estimated from their length). This proposal adds no tool and no tool argument for agents.
-- **Mistyped markup reaches the reader.** Of nine ways of writing the attribute, right and wrong, four printed raw brackets in Ghost: a name without quotation marks (`by=Jane Doe`), a space before the brace, a colon in place of `=`, and round brackets in place of braces. None of them produces a specific warning today.
+- **Mistyped markup reaches the reader.** Of nine ways of writing the attribute, right and wrong, four printed raw brackets in Ghost: a name without quotation marks (`by=Jane Doe`), a space before the brace, a colon in place of `=`, and round brackets in place of braces. The server now warns about all four.
 
 So the server does the work wherever it can:
 
@@ -91,29 +91,30 @@ A whole note.
 
 ## Approval
 
-An approval is a record that one person stands by one sentence. It says who approved it, when, the exact words, and any `voice` mark on them.
+**By default, publishing is the approval.** The server points out the sentences that speak for the person, the agent rewords its own and shows them the rest, and they decide what to publish. Nothing is recorded sentence by sentence.
 
-**How it would work**
+That is enough for most writing. Asking a person to sign in and answer for each sentence is real work, and it is worth it only where someone will need the evidence. Some work does: in regulated or exacting fields it can matter who approved a text, exactly which words, when, and in what sense.
 
-1. An agent saves an essay with `publish_to_ghost`. The server finds the first-person sentences and any `voice` marks, and adds those not yet approved to a list.
-2. The person opens the list, signs in, and answers each one: **Mine**, **Reword** or **Cut**.
-3. A sentence marked **Mine** stops being reported. For the other two, the next agent that validates the essay is told what the person decided, including their new wording. Nobody has to carry messages between agents.
+So a recorded approval is **a setting the publisher turns on**:
 
-**What keeps it honest**
+| Setting | What happens |
+|---|---|
+| **Everyday** (default) | Warnings only. Publishing is the approval |
+| **Recorded** | A named, signed-in person approves an exact text, and the history is kept |
+| **Required** | The same, and a final version can't be produced without it |
 
-- Only a signed-in person can approve, and no agent tool can. quote-mcp already works this way: a quote saved by an agent stays off its public site until a person promotes it.
-- **Signing in isn't enough.** The account has to belong to the person whose words they are: the one `by` names, or else the person in the byline. If the byline has several people and nothing says whose sentence it is, any of them can answer, and the record names the one who says **Mine**.
-- An approval covers the exact words. Changing one asks again; changing only spacing, footnote numbers or the style of quotation marks doesn't.
-- It covers the mark as well: the `voice` value, `by` and the source. Changing `conveyed` to `said`, or pointing to another source, makes a different claim about the person, so it asks again.
-- It also covers the sentence before. "That reading is my own" means something different in another paragraph.
-- It never blocks. An unapproved sentence is reported, and the essay is still saved as a draft. The person decides whether to publish it.
+It isn't part of IASP. The same document means the same thing under every setting. The [design](https://github.com/jmajerus/provenance-mcp/blob/main/docs/approvals.md) covers what can be approved (a document, a block or a sentence), who may approve it, and what a regulated field might ask for.
 
-**Where it is kept.** The best place is provenance-mcp. It already has a database, a sign-in, and the principle that an audit record stays out of the document. iasp-mcp's database holds only a copy of the vocabulary.
+**When it is on:**
 
-**The limits**
+- Only a signed-in person can approve, and no agent tool can.
+- For a sentence that says "I" or has a `voice` mark, the sign-in has to belong to the person whose words they are: the one `by` names, or else the person in the byline. If the byline has several people and nothing says whose sentence it is, any of them can answer, and the record names the one who does.
+- For a whole document or a block, the publisher says who may approve it.
+- An approval covers the exact words, and any `voice` mark on them. Changing either asks again.
+
+**The limits, under any setting**
 
 - This guards against mistakes and against agents working through the tools. It can't stop an agent that has full control of the person's computer.
-- Requests from the local network carry no sign-in today, so the approval page has to require one there too.
 - The server finds "I", not ideas. It can't tell when an agent credits the person with a thought in the third person and leaves it unmarked, or states its own inference as if a source had made it. Only reading catches those.
 - The server doesn't check "we" or "our". Essays often use them for people in general, and the server can't tell that from an agent speaking for the person, so most warnings would be false. The instruction is the only guard there.
 
@@ -121,24 +122,26 @@ An approval is a record that one person stands by one sentence. It says who appr
 
 | Piece | State |
 |---|---|
-| First-person warning in `validate_markdown` | Built. It repeats for approved sentences, and has some false alarms |
-| The same check in `publish_to_ghost` | Missing. An agent that skips validation gets no warning, and neither does the person |
+| First-person warning in `validate_markdown` | In use. It repeats on every check, because nothing records which sentences the person has seen, and has some false alarms |
+| The same check in `publish_to_ghost` | In use. It lists the sentences that the draft shows |
+| The level 0 instruction in the drafting skills | In use |
 | `voice` in HTML | Kept as `data-voice` |
 | `voice` in Ghost and clean Markdown | Removed, leaving the text |
-| Warning for mistyped span markup | Missing |
-| Approval | Missing |
+| Warning for mistyped span markup | In use |
+| Recorded approval | Designed, optional, not built |
 
 ## Order of work
 
-1. **Level 0.** Run the check in `publish_to_ghost`, warn about mistyped spans, and put the level 0 instruction in the drafting skills.
-2. **Approval.** The record, the page, and the check that reads it.
-3. **Try it on real essays.** If the list is short and easy to answer, stop here.
-4. **Level 1**, if it helps to see which sentences came from something the person said.
-5. **Level 2**, only once there is somewhere to keep a person's own words from a conversation. Nothing does that now, so until then `said` is reported as unconfirmed.
+1. **Level 0.** Done. The check runs in `publish_to_ghost`, mistyped spans are reported, and the drafting skills carry the instruction.
+2. **Use it on real essays.** If agents rarely write "I" for the person, stop here.
+3. **Level 1**, if it helps to see which sentences came from something the person said.
+4. **Level 2**, only once there is somewhere to keep a person's own words from a conversation. Nothing does that now, so until then `said` would be reported as unconfirmed.
+
+Recorded approval is not a step in this list. It starts when a publisher needs it.
 
 ### Testing the levels
 
-Before step 4, give the same two short tasks to Claude Haiku 5.5, one local model and one large model. One task calls for an inference from two sources. The other includes three things the person said. Run each with only the level it needs, and again with all three levels. Count:
+Before step 3, give the same two short tasks to Claude Haiku 5.5, one local model and one large model. One task calls for an inference from two sources. The other includes three things the person said. Run each with only the level it needs, and again with all three levels. Count:
 
 - first-person sentences that carry the agent's own inference;
 - passages marked `conveyed` that the person never said;
@@ -154,23 +157,19 @@ If a model does worse at level 0 when it has seen all three, skills should give 
 | What `voice`, `said` and `conveyed` mean | IASP's [authoring guide](../authoring.md#identifiers-and-other-attributes), so every tool reads them alike. IASP Core doesn't change, and leaving a passage unmarked stays valid |
 | The rule about "I" and "we", and the levels | The drafting skills. They are one publisher's policy, not part of IASP |
 | Checks and warnings | iasp-mcp, and iasp-build where it exports to Ghost |
-| Approvals | provenance-mcp |
+| Recorded approvals, where a publisher wants them | provenance-mcp |
 
 ## Decided
 
-Decided by John Majerus on 28 December 2026:
+Decided by John Majerus, 28 and 29 December 2026:
 
-1. **Steps 1 to 3 are the first version.** Both `voice` values are left for later.
-2. **Approval covers every `voice` mark** as well as every sentence that uses "I". A thought credited to a person needs their agreement whether or not it says "I".
-3. **Readers see nothing at first.** Later, the credit line could say that the first-person sentences are the author's own, printed only when every one is approved.
-
-Added on 29 December 2026, after review:
-
-4. **"We" and "our" follow the same rule** for an agent's own inference, in the instruction only. The server doesn't check them.
-5. **An approval covers the `voice` mark** as well as the words.
-6. **Only the person whose words they are can approve them.**
+1. **Level 0 comes first,** and both `voice` values are left for later.
+2. **Recorded approval is an optional setting,** off by default. It was first agreed as the next step for every essay, and changed because of the work it would give the person.
+3. **"We" and "our" follow the same rule** for an agent's own inference, in the instruction only. The server doesn't check them.
+4. **Readers see nothing at first.** Where approval is recorded, the credit line could later say that the first-person sentences are the author's own.
+5. **Where approval is recorded,** it covers every `voice` mark as well as every sentence that uses "I", it covers the mark as well as the words, and only the person whose words they are can approve those sentences.
+6. **Approvals are kept in provenance-mcp.**
 
 ## Still open
 
-1. **Are the names right?** `conveyed` could be `reported` or `paraphrased`.
-2. **Is provenance-mcp the right home for approvals?** *Recommended: yes.*
+**Are the names right?** `conveyed` could be `reported` or `paraphrased`. This matters only if level 1 is built.
