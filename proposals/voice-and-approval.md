@@ -1,6 +1,6 @@
 # Proposal: whose voice, and who approved it
 
-**Status:** draft for review, 28 December 2026. Nothing here is adopted, and [the first-person warning](#what-exists-today) is the only part that is built.
+**Status:** the first version is agreed (28 December 2026): level 0 and approval, steps 1 to 3 of the [order of work](#order-of-work). [Two smaller questions](#still-open) are open. [The first-person warning](#what-exists-today) is the only part in use so far.
 
 ## The problem
 
@@ -18,7 +18,7 @@ A contributor record doesn't help here. It says who took part in the whole work,
 3. **Approval kept apart from the text.** Only a signed-in person can give it. No agent can write it, in the text or through a tool.
 4. **Three levels of work for agents.** The lowest takes about 40 words of instruction, with no markup and no tool call, and it is enough by itself.
 
-**Recommendation:** build the lowest level and approval first. Add `conveyed` and then `said` only if they turn out to be needed.
+**The first version** is the lowest level and approval. `conveyed` and then `said` are added only if they turn out to be needed.
 
 ## What an agent is asked to do
 
@@ -153,10 +153,15 @@ If a model does worse at level 0 when it has seen all three, skills should give 
 | Checks and warnings | iasp-mcp, and iasp-build where it exports to Ghost |
 | Approvals | provenance-mcp |
 
-## Decisions needed
+## Decided
 
-1. **Are steps 1 to 3 the right first version,** with both `voice` values left for later? *Recommended: yes.*
-2. **Should approval cover every `voice` mark,** or only sentences that use "I"? *Recommended: both. A thought credited to a person needs their agreement whether or not it says "I".*
-3. **What should readers see?** *Recommended: nothing at first. Later, the credit line could say that the first-person sentences are the author's own, printed only when every one is approved.*
-4. **Are the names right?** `conveyed` could be `reported` or `paraphrased`.
-5. **Is provenance-mcp the right home for approvals?** *Recommended: yes.*
+Decided by John Majerus on 28 December 2026:
+
+1. **Steps 1 to 3 are the first version.** Both `voice` values are left for later.
+2. **Approval covers every `voice` mark** as well as every sentence that uses "I". A thought credited to a person needs their agreement whether or not it says "I".
+3. **Readers see nothing at first.** Later, the credit line could say that the first-person sentences are the author's own, printed only when every one is approved.
+
+## Still open
+
+1. **Are the names right?** `conveyed` could be `reported` or `paraphrased`.
+2. **Is provenance-mcp the right home for approvals?** *Recommended: yes.*
