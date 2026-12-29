@@ -108,8 +108,9 @@ It isn't part of IASP. The same document means the same thing under every settin
 **When it is on:**
 
 - Only a signed-in person can approve, and no agent tool can.
-- The sign-in has to belong to the person whose words they are: the one `by` names, or else the person in the byline.
-- An approval covers the exact words and any `voice` mark on them. Changing either asks again.
+- For a sentence that says "I" or has a `voice` mark, the sign-in has to belong to the person whose words they are: the one `by` names, or else the person in the byline. If the byline has several people and nothing says whose sentence it is, any of them can answer, and the record names the one who does.
+- For a whole document or a block, the publisher says who may approve it.
+- An approval covers the exact words, and any `voice` mark on them. Changing either asks again.
 
 **The limits, under any setting**
 
@@ -121,7 +122,7 @@ It isn't part of IASP. The same document means the same thing under every settin
 
 | Piece | State |
 |---|---|
-| First-person warning in `validate_markdown` | In use. It repeats for sentences the person is happy with, and has some false alarms |
+| First-person warning in `validate_markdown` | In use. It repeats on every check, because nothing records which sentences the person has seen, and has some false alarms |
 | The same check in `publish_to_ghost` | In use. It lists the sentences that the draft shows |
 | The level 0 instruction in the drafting skills | In use |
 | `voice` in HTML | Kept as `data-voice` |
@@ -166,7 +167,7 @@ Decided by John Majerus, 28 and 29 December 2026:
 2. **Recorded approval is an optional setting,** off by default. It was first agreed as the next step for every essay, and changed because of the work it would give the person.
 3. **"We" and "our" follow the same rule** for an agent's own inference, in the instruction only. The server doesn't check them.
 4. **Readers see nothing at first.** Where approval is recorded, the credit line could later say that the first-person sentences are the author's own.
-5. **Where approval is recorded,** it covers every `voice` mark as well as every sentence that uses "I", it covers the mark as well as the words, and only the person whose words they are can give it.
+5. **Where approval is recorded,** it covers every `voice` mark as well as every sentence that uses "I", it covers the mark as well as the words, and only the person whose words they are can approve those sentences.
 6. **Approvals are kept in provenance-mcp.**
 
 ## Still open
